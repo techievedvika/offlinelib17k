@@ -338,7 +338,7 @@ class _DashBoardState extends State<DashBoard>
     final isTablet = screenWidth < 900;
 
     return Scaffold(
-      appBar:  CustomAppbar(
+      appBar:  const CustomAppbar(
         title: 'Dashboard',
       ),
       drawer: const CustomDrawer(),
@@ -517,7 +517,7 @@ class _DashBoardState extends State<DashBoard>
                         _buildMetricsGrid(isMobile, isTablet),
                         // const SizedBox(height: 14),
                         // _buildBookActivityChart(isMobile),
-                        const SizedBox(height: 14),
+                        const SizedBox(height: 7),
                         Card(
                           child: Padding(
                             padding: const EdgeInsets.all(8.0),
@@ -1248,7 +1248,7 @@ class _DashBoardState extends State<DashBoard>
                           mainAxisAlignment: MainAxisAlignment.start,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text("Date: ${log['date'] ?? 'N/A'}"),
+                            Text("Date: ${log['date'] != null ? log['date'].toString().split(' ')[0] : 'N/A'}"),
                             // const SizedBox(height: 4),
                             // Text("Participants : ${log['participants_number'] ?? 'N/A'}"),
                             // const SizedBox(height: 4),

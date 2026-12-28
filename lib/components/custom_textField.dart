@@ -19,6 +19,7 @@ class CustomTextFormField extends StatelessWidget {
   final void Function()? onEditingComplete; // Updated to void return type
   final FocusNode? focusNode;
   final Function()? onTap;
+  final TextInputAction? textInputAction;
   //final KeyboardInsertedContent? keyboardType;
 
 
@@ -40,6 +41,7 @@ class CustomTextFormField extends StatelessWidget {
     this.onChanged, // Updated type
     this.focusNode,
     this.onEditingComplete, // Updated type
+    this.textInputAction,
     //this.keyboardType,
   });
 
@@ -53,6 +55,7 @@ class CustomTextFormField extends StatelessWidget {
       maxLength: maxlength,
       focusNode: focusNode,
       keyboardType: textInputType,
+      textInputAction: textInputAction,
       maxLines: maxlines ?? 1,
       onChanged: onChanged, // Correct usage
       validator: validator ??

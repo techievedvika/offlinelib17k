@@ -6,7 +6,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../components/circular_indicator.dart';
 import '../../../components/custom_appbar.dart';
-import '../../../components/custom_drawer.dart';
 import '../../../configs/color/color.dart';
 import '../../dashboard/dash_cubit.dart';
 import '../../dashboard/dash_state.dart';
@@ -47,7 +46,7 @@ class _LibActivityListState extends State<LibActivityList> {
     final screenWidth = MediaQuery.of(context).size.width;
     final isMobile = screenWidth < 600;
     return Scaffold(
-      appBar:  CustomAppbar(
+      appBar:  const CustomAppbar(
         title: 'Lib Activity Form List',
         backbutton: true,
       ),
@@ -329,10 +328,16 @@ class _LibActivityListState extends State<LibActivityList> {
               itemCount: logs.length,
               itemBuilder: (context, index) {
                 final log = logs[index];
+                final bookDetails = log['book_details'] != null
+                    ? jsonDecode(log['book_details'])
+                    : [];
+
+                final bookTitle = bookDetails.isNotEmpty
+                    ? bookDetails[0]['book_title'] ?? 'N/A'
+                    : 'N/A';
                 return Container(
                   margin: const EdgeInsets.only(bottom: 12),
                   decoration: BoxDecoration(
-                    color: Colors.white,
                     borderRadius: BorderRadius.circular(16),
                     boxShadow: [
                       BoxShadow(
@@ -347,8 +352,10 @@ class _LibActivityListState extends State<LibActivityList> {
                       ),
                     ],
                   ),
-                  child: ClipRRect(
+                  child: Material(
+                    color: Colors.white,
                     borderRadius: BorderRadius.circular(16),
+                    clipBehavior: Clip.antiAlias,
                     child: ExpansionTile(
                       tilePadding: const EdgeInsets.all(16),
                       childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
@@ -415,6 +422,10 @@ class _LibActivityListState extends State<LibActivityList> {
                             _InfoChip(
                               icon: Icons.grade_rounded,
                               label: 'Grade : ${log['participants_grades'] ?? 'N/A'}',
+                            ),
+                            _InfoChip(
+                              icon: Icons.book,
+                              label: 'Books : $bookTitle',
                             ),
                           ],
                         ),

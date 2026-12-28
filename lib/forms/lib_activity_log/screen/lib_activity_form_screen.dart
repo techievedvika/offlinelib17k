@@ -68,7 +68,7 @@ class _LibActivityFormViewState extends State<LibActivityFormView> {
   Widget build(BuildContext context) {
 
     return Scaffold(
-      appBar:  CustomAppbar(
+      appBar:  const CustomAppbar(
         title: 'Log New Activity',
         backbutton: true,
       ),

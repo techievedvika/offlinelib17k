@@ -18,6 +18,7 @@ class DescriptionInput extends StatelessWidget {
           hintText: 'Activity Description',
           maxlines: 4,
           onChanged: onChanged,
+          textInputAction: TextInputAction.done,
           validator: (v) {
             if (v == null || v.trim().isEmpty) {
               return 'Please enter a description';

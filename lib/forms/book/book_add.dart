@@ -389,7 +389,7 @@ class _AddBookScreenState extends State<AddBookScreen> {
       // appBar: AppBar(
       //   title: const Text("Add Book"),
       // ),
-      appBar:  CustomAppbar(
+      appBar:  const CustomAppbar(
         title: "Add New Book",
         backbutton: true,
       ),
@@ -599,7 +599,7 @@ class _AddBookScreenState extends State<AddBookScreen> {
               //   controller: codeController,
               // ),
 
-              const SizedBox(height: 10),
+              //const SizedBox(height: 10),
 
               BlocConsumer<BookIssueCubit, BookIssueState>(
                 listener: (context, state) {

@@ -319,7 +319,7 @@ class _BookIssueState extends State<BookIssue> {
     return WillPopScope(
       onWillPop: () => _showExitConfirmationDialog(context),
       child: Scaffold(
-        appBar:  CustomAppbar(title: 'Book Issue', backbutton: true),
+        appBar:  const CustomAppbar(title: 'Book Issue', backbutton: true),
         body: Padding(
           padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
           child: SafeArea(
@@ -489,6 +489,7 @@ class _BookIssueState extends State<BookIssue> {
                               : const Icon(Icons.search, color: AppColors.primary),
                         ),
                     ),
+                    const SizedBox(height: 10),
                     LabelText(label: 'Book Title', astrick: true),
                     const SizedBox(height: 10),
                     CustomTextFormField(
